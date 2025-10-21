@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wild Creatures</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+
+  body {
+    scroll-behavior: smooth;
+    color: #333;
+  }
+
+  /* NAVIGATION */
+  nav {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    z-index: 1000;
+  }
+
+  nav .logo {
+    color: #fff;
+    font-size: 1.6rem;
+    font-weight: bold;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+  }
+
+  nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+  }
+
+  nav ul li a:hover {
+    color: #00e5ff;
+  }
+
+  section {
+    padding: 100px 50px;
+    min-height: 100vh;
+  }
+
+  h2 {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+    color: #004d40;
+  }
+
+  /* HOME */
+  #home {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(0,128,128,0.5), rgba(0,191,165,0.5));
+  }
+
+  #home video {
+    position: absolute;
+    top:0;
+    left:0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index:0;
+    filter: brightness(0.8) contrast(1.2) saturate(1.3);
+  }
+
+  #home::after {
+    content: "";
+    position: absolute;
+    top:0; left:0;
+    width: 100%; height:100%;
+    background: rgba(0,0,0,0.35);
+    z-index:1;
+  }
+
+  #home .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    color: #fff;
+  }
+
+  #home h1 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+  }
+
+  #home p {
+    font-size: 1.2rem;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+  }
+
+  /* GALLERY */
+  #gallery {
+    background: linear-gradient(135deg, #a8edea, #fed6e3);
+  }
+  #gallery .cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    text-align: center;
+  }
+
+  .card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    width: 280px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+  }
+
+  .card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 10px 30px rgba(255,255,255,0.5), 0 0 25px rgba(0,255,255,0.4);
+  }
+
+  .card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .card:hover img {
+    transform: scale(1.05);
+  }
+
+  .card h3 {
+    margin: 15px 0 10px;
+    color: #00695c;
+  }
+
+  .card p {
+    padding: 0 15px 20px;
+    color: #555;
+    font-size: 0.95rem;
+  }
+
+  /* ABOUT */
+  #about {
+    background: linear-gradient(135deg, #fceabb, #f8b500);
+  }
+
+  .about-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .about-image {
+    flex: 1;
+    min-width: 300px;
+    height: 400px;
+    border-radius: 25px;
+    background: url("background.png") center/cover no-repeat;
+    transform: rotate(-2deg);
+    transition: transform 0.5s ease;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  }
+
+  .about-image:hover {
+    transform: rotate(0deg) scale(1.05);
+  }
+
+  .about-content {
+    flex: 1;
+    min-width: 300px;
+  }
+
+  .about-content h2 {
+    font-size: 2.5rem;
+    color: #00796b;
+    margin-bottom: 20px;
+  }
+
+  .about-content p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #004d40;
+    margin-bottom: 30px;
+  }
+
+  .stats {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    background: #00bfa5;
+    padding: 20px;
+    border-radius: 15px;
+    color: #fff;
+    flex: 1;
+    min-width: 120px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s, box-shadow 0.3s ease;
+  }
+
+  .stat:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,255,255,0.5);
+  }
+
+  .stat h3 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+
+  .stat p {
+    font-size: 0.9rem;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    max-width: 900px;
+    margin: auto;
+  }
+
+  .timeline::after {
+    content: '';
+    position: absolute;
+    width: 6px;
+    background-color: #00bfa5;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .timeline-item {
+    padding: 20px 30px;
+    position: relative;
+    width: 50%;
+  }
+
+  .timeline-item.left { left: 0; }
+  .timeline-item.right { left: 50%; }
+
+  .timeline-item::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #004d40;
+    border: 4px solid #00bfa5;
+    top: 25px;
+    border-radius: 50%;
+    z-index: 1;
+  }
+
+  .timeline-item.left::after { right: -10px; }
+  .timeline-item.right::after { left: -10px; }
+
+  .timeline-item .content {
+    position: relative;
+    padding: 25px;
+    border-radius: 18px;
+    color: #e8fdf9;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.3);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, backdrop-filter 0.35s ease;
+    overflow: hidden;
+  }
+
+  .timeline-item.left .content {
+    background: linear-gradient(135deg, rgba(0,191,165,0.6), rgba(0,255,238,0.6));
+  }
+  .timeline-item.right .content {
+    background: linear-gradient(135deg, rgba(255,182,193,0.6), rgba(255,105,180,0.6));
+  }
+
+  .timeline-item:hover .content {
+    transform: translateY(-10px) scale(1.03);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    box-shadow: 0 12px 30px rgba(0,255,255,0.5);
+  }
+
+  .timeline-item .content video {
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    object-fit: cover;
+  }
+
+  .timeline-item .content h3 {
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+  }
+  .timeline-item .content p { font-size: 1rem; line-height: 1.5; }
+
+  /* CONTACT */
+  #contact {
+    display: flex;
+    flex-wrap: wrap;
+    min-height: 70vh;
+  background: linear-gradient(135deg, #BFD7EA, #FFE066);
+  }
+
+  #contact .contact-image {
+    flex: 1;
+    background: url("https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+    position: relative;
+    min-height: 400px;
+  }
+
+  #contact .contact-image::after {
+    content: "";
+    position: absolute;
+    top: 0; left:0;
+    width: 100%; height:100%;
+    background: rgba(0,0,0,0.3);
+  }
+
+  #contact .contact-form {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+    min-width: 300px;
+  }
+
+  .contact-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    border-radius: 15px;
+    padding: 40px;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    text-align: center;
+  }
+
+  .contact-card h2 {
+    color: #fff;
+    margin-bottom: 25px;
+    font-size: 2rem;
+  }
+
+  .contact-card label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .contact-card input,
+  .contact-card textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    font-size: 1rem;
+  }
+
+  .contact-card button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #00e5ff;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.3s;
+  }
+
+  .contact-card button:hover {
+    box-shadow: 0 0 15px #00e5ff, 0 0 30px #00e5ff inset;
+    transform: translateY(-3px);
+  }
+
+  footer {
+    background: #004d40;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 0.9rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav ul { flex-wrap: wrap; justify-content: center; }
+    #home h1 { font-size: 2rem; }
+    #home p { font-size: 1rem; }
+    .about-container { flex-direction: column; }
+    .about-image { height: 300px; transform: rotate(0deg); }
+    .timeline-item, .timeline::after { width: 100%; left: 20px !important; }
+    .timeline-item.right { left: 0 !important; }
+    .timeline-item::after { left: 10px !important; }
+    #contact { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="logo">🌿 Wild Creatures</div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <video src="bgvideo.mp4" autoplay muted loop playsinline></video>
+  <div class="hero-content">
+    <h1>Explore the Wonders of the Wild</h1>
+    <p>Dive into the beauty of creatures that roam our planet</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <h2>Meet the Wild Ones</h2>
+  <div class="cards">
+    <div class="card">
+      <img src="lion.jpg" alt="Lion">
+      <h3>Lion</h3>
+      <p>The king of the jungle, symbolizing strength and courage.</p>
+    </div>
+    <div class="card">
+      <img src="elephant.jpg" alt="Elephant">
+      <h3>Elephant</h3>
+      <p>Gentle giants known for their intelligence and empathy.</p>
+    </div>
+    <div class="card">
+      <img src="tiger.jpg" alt="Tiger">
+      <h3>Tiger</h3>
+      <p>Solitary predators known for their stealth and beauty.</p>
+    </div>
+    <div class="card">
+      <img src="dolphin.jpg" alt="Dolphin">
+      <h3>Dolphin</h3>
+      <p>Intelligent and playful, masters of communication in the ocean.</p>
+    </div>
+    <div class="card">
+      <img src="eagle.jpg" alt="Eagle">
+      <h3>Eagle</h3>
+      <p>Rulers of the sky with extraordinary vision and hunting skills.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-container">
+    <div class="about-image"></div>
+    <div class="about-content">
+      <h2>About Wild Creatures</h2>
+      <p>Our mission is to bring awareness about wildlife and their habitats. Learn about the majesty and challenges of creatures living in forests, oceans, and skies.</p>
+      <div class="stats">
+        <div class="stat">
+          <h3>50+</h3>
+          <p>Species Highlighted</p>
+        </div>
+        <div class="stat">
+          <h3>1000+</h3>
+          <p>Photos Collected</p>
+        </div>
+        <div class="stat">
+          <h3>10+</h3>
+          <p>Wildlife Facts</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <h2>Wildlife Explorer Timeline</h2>
+  <div class="timeline">
+    <div class="timeline-item left">
+      <div class="content">
+        <video src="458152_Lion_Lions_1920x1080.mp4" autoplay muted loop playsinline></video>
+        <h3>Majestic Lions</h3>
+        <p>Lions live in prides and are social hunters. See their interaction in the wild and dominance patterns.</p>
+      </div>
+    </div>
+    <div class="timeline-item right">
+      <div class="content">
+        <video src="elevideo.mp4" autoplay muted loop playsinline></video>
+        <h3>Elephant Migration</h3>
+        <p>Elephants migrate across savannas in search of water. Observe their annual movement and group behavior.</p>
+      </div>
+    </div>
+    <div class="timeline-item left">
+      <div class="content">
+        <video src="tigervideo.mp4" autoplay muted loop playsinline></video>
+        <h3>Tiger Habitat Exploration</h3>
+        <p>Tigers are solitary animals. This section shows their territorial markings and hunting practices in dense forests.</p>
+      </div>
+    </div>
+    <div class="timeline-item right">
+      <div class="content">
+        <video src="dolphinvideo.mp4" autoplay muted loop playsinline></video>
+        <h3>Dolphin Playtime</h3>
+        <p>Dolphins are intelligent and social. This shows their communication and playful behaviors in pods.</p>
+      </div>
+    </div>
+    <div class="timeline-item left">
+      <div class="content">
+        <video src="eaglevideo.mp4" autoplay muted loop playsinline></video>
+        <h3>Eagle Flight</h3>
+        <p>Eagles have extraordinary vision and flight skills. Watch their hunting strategies and soaring patterns.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-image"></div>
+  <div class="contact-form">
+    <div class="contact-card">
+      <h2>Contact Us</h2>
+      <form>
+        <label for="name">Name</label>
+        <input type="text" id="name" placeholder="Your Name">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Your Email">
+        <label for="message">Message</label>
+        <textarea id="message" rows="5" placeholder="Your Message"></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Wild Creatures | Designed by [Your Name]</p>
+</footer>
+
+</body>
+</html>
+
